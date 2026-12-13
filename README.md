@@ -58,6 +58,9 @@ This demo shows how Python can be used to unify, enrich, correlate, and prioriti
 
 ![Architecture Diagram](docs/architecture.png)
 
+<details>
+<summary>看 Mermaid 原始碼版流程圖</summary>
+
 ```mermaid
 flowchart TD
     A[Raw Sources] --> A1[idp_events.jsonl]
@@ -84,6 +87,8 @@ flowchart TD
     G --> G2[incident_summary.md]
     G --> G3[metrics.json]
 ```
+
+</details>
 
 ---
 
