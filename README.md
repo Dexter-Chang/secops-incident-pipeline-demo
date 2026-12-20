@@ -1,4 +1,6 @@
-# secops-incident-pipeline-demo
+繁體中文 | [English](README.en.md)
+
+# SecOps 資安事件處理流程 Demo
 
 ![Python](https://img.shields.io/badge/python-3.11+-blue)
 ![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
@@ -6,57 +8,56 @@
 ![Status](https://img.shields.io/badge/status-demo%20project-informational)
 ![Config Driven](https://img.shields.io/badge/design-config--driven-orange)
 
-A config-driven Python pipeline that ingests synthetic security events from multiple sources, normalizes and enriches the data, correlates related alerts, scores incident risk, and exports a triaged incident queue with summary outputs.
+一個以設定檔驅動的 Python 處理流程：從多個來源讀入模擬的資安事件，統一格式並補上背景資訊，把相關的警示關聯起來，評估事件風險，最後匯出排好優先順序的事件清單與摘要。
 
 ---
 
-## Highlights
+## 重點
 
-- Multi-source synthetic event ingestion
-- Common-schema normalization
-- User and asset context enrichment
-- Incident correlation and deduplication
-- Rule-based risk scoring via YAML config
-- CSV, Markdown, and JSON outputs
-- CLI-driven local execution
-- Portfolio-ready demo for Python pipelines and system integration
-
----
-
-## Why this project exists
-
-Security-relevant events often come from separate systems such as:
-
-- identity provider logs
-- endpoint detection alerts
-- firewall traffic logs
-- vulnerability findings
-- user and asset inventories
-
-These sources usually differ in format, severity scales, and context quality.
-
-This project demonstrates how a Python pipeline can turn fragmented raw events into a consistent, prioritized incident queue.
+- 從多個來源讀入模擬事件
+- 統一成共同的資料格式
+- 補上使用者與資產的背景資訊
+- 事件關聯與去重
+- 用 YAML 設定的規則評估風險
+- 輸出 CSV、Markdown 與 JSON
+- 從命令列在本機執行
 
 ---
 
-## Demo scenario
+## 為什麼做這個專案
 
-This repository simulates a realistic SecOps / SOC workflow in a fictional mid-sized enterprise:
+和資安有關的事件，常常來自不同的系統，例如：
+
+- 身分驗證服務的登入紀錄
+- 端點偵測（EDR）警示
+- 防火牆流量紀錄
+- 弱點掃描結果
+- 使用者與資產清冊
+
+這些來源的格式、嚴重度分級和背景資訊完整度通常都不一樣。
+
+這個專案示範如何用 Python 處理流程，把零散的原始事件整理成一致、有優先順序的事件清單。
+
+---
+
+## Demo 情境
+
+這個 repo 模擬一家虛構中型企業的 SecOps／SOC 工作流程：
 
 **AcmeRetail Taiwan**
-- 350 employees
-- Multiple office locations
-- E-commerce platform
-- Hybrid IT environment across internal systems and cloud services
+- 350 名員工
+- 多個辦公地點
+- 電商平台
+- 內部系統與雲端服務並存的混合式 IT 環境
 
-The security team receives fragmented events from different systems, but the data is difficult to triage manually.  
-This demo shows how Python can be used to unify, enrich, correlate, and prioritize those signals into actionable incidents.
+資安團隊從不同系統收到零散的事件，但這些資料很難靠人工判斷先後。
+這個 demo 示範如何用 Python 把這些訊號統一、補充、關聯並排出優先順序，變成可以處理的事件。
 
 ---
 
-## Architecture
+## 架構
 
-![Architecture Diagram](docs/architecture.png)
+![架構圖](docs/architecture.png)
 
 <details>
 <summary>看 Mermaid 原始碼版流程圖</summary>
@@ -92,81 +93,82 @@ flowchart TD
 
 ---
 
-## Pipeline stages
+## 處理流程的階段
 
-### 1. Ingest
-Load raw synthetic data from JSONL and CSV sources.
+### 1. 讀入（Ingest）
+從 JSONL 和 CSV 來源讀入模擬的原始資料。
 
-### 2. Normalize
-Map source-specific fields into a common event schema.
+### 2. 統一格式（Normalize）
+把各來源專屬的欄位對應到共同的事件格式。
 
-### 3. Enrich
-Add contextual information from user, asset, and vulnerability reference data.
+### 3. 補充資訊（Enrich）
+從使用者、資產與弱點的參考資料補上背景資訊。
 
-### 4. Correlate
-Group related events into incidents and reduce duplication.
+### 4. 關聯（Correlate）
+把相關的事件歸成同一件事，減少重複。
 
-### 5. Score
-Apply YAML-driven risk scoring rules to assign priority.
+### 5. 評分（Score）
+套用 YAML 設定的風險評分規則，決定優先順序。
 
-### 6. Export
-Write triaged outputs for analyst review and reporting.
+### 6. 匯出（Export）
+寫出排好順序的結果，供分析人員檢視與報告使用。
 
 ---
 
-## Synthetic data sources
+## 模擬資料來源
 
-This project uses only synthetic demo data. No real company or personal data is included.
+這個專案只使用模擬的 demo 資料，不含任何真實公司或個人資料。
 
-### Raw event sources
+### 原始事件來源
 - `data/raw/idp_events.jsonl`
 - `data/raw/edr_alerts.jsonl`
 - `data/raw/firewall_logs.csv`
 - `data/raw/vuln_findings.csv`
 
-### Reference data
+### 參考資料
 - `data/ref/users.csv`
 - `data/ref/assets.csv`
 
-These datasets simulate:
-- privileged and non-privileged users
-- critical and non-critical assets
-- exploitable vulnerabilities
-- suspicious login behavior
-- endpoint detection activity
-- network traffic anomalies
+這些資料集模擬了：
+- 特權與一般使用者
+- 關鍵與非關鍵資產
+- 可被利用的弱點
+- 可疑的登入行為
+- 端點偵測活動
+- 網路流量異常
 
 ---
 
-## Risk scoring
+## 風險評分
 
-Risk scoring is rule-based and configured through YAML.
+風險評分以規則為基礎，透過 YAML 設定。
 
-Example considerations:
-- source severity
-- privileged user
-- critical asset
-- known exploitable vulnerability
-- suspicious geography
-- possible command-and-control traffic
-- repeated correlated activity
+考量的因素例如：
+- 來源標示的嚴重度
+- 是否為特權使用者
+- 是否為關鍵資產
+- 是否有已知可被利用的弱點
+- 可疑的地理位置
+- 可能的中繼站（C2）連線
+- 重複出現的關聯活動
 
-Example output fields:
+輸出欄位範例：
 - `risk_score`
 - `priority`
 - `recommended_action`
 
-Configuration lives in:
+設定檔位置：
 - `config/scoring_rules.yaml`
 - `config/pipeline.yaml`
 
 ---
 
-## Project structure
+## 專案結構
 
 ```text
 secops-incident-pipeline-demo/
 ├─ README.md
+├─ README.en.md
 ├─ requirements.txt
 ├─ pyproject.toml
 ├─ .env.example
@@ -199,28 +201,28 @@ secops-incident-pipeline-demo/
 
 ---
 
-## Quick start
+## 快速開始
 
-### 1. Create a virtual environment
+### 1. 建立虛擬環境
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Install dependencies
+### 2. 安裝套件
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Prepare environment variables
+### 3. 準備環境變數
 
 ```bash
 cp .env.example .env
 ```
 
-### 4. Run the pipeline
+### 4. 執行處理流程
 
 ```bash
 python src/main.py --config config/pipeline.yaml
@@ -228,19 +230,19 @@ python src/main.py --config config/pipeline.yaml
 
 ---
 
-## Example outputs
+## 輸出範例
 
-After execution, the pipeline generates:
+執行後，處理流程會產生：
 
 - `data/output/incidents.csv`
 - `data/output/incident_summary.md`
 - `data/output/metrics.json`
 
-### Sample output preview
+### 輸出畫面預覽
 
-![Sample Output](docs/sample-output.png)
+![輸出範例](docs/sample-output.png)
 
-### Example incident fields
+### 事件欄位範例
 
 | incident_id | primary_asset | risk_score | priority | recommended_action |
 |---|---|---:|---|---|
@@ -249,77 +251,62 @@ After execution, the pipeline generates:
 
 ---
 
-## Testing
+## 測試
 
-Run tests with:
+執行測試：
 
 ```bash
 pytest
 ```
 
-Suggested test coverage includes:
-- normalization logic
-- enrichment behavior
-- scoring rules
-- pipeline smoke test
+建議涵蓋的測試範圍：
+- 統一格式的邏輯
+- 補充資訊的行為
+- 評分規則
+- 整個流程的冒煙測試
 
 ---
 
-## Configuration
+## 設定
 
-This project is intentionally config-driven to make rule changes easy without large code modifications.
+這個專案刻意以設定檔驅動，改規則時不需要大改程式碼。
 
-### Main config
+### 主要設定
 - `config/pipeline.yaml`
 
-### Scoring rules
+### 評分規則
 - `config/scoring_rules.yaml`
 
-### Example environment variables
-See `.env.example` for:
-- log level
-- input/output directories
-- correlation window
-- feature toggles
+### 環境變數範例
+`.env.example` 裡有：
+- 記錄層級
+- 輸入／輸出資料夾
+- 關聯時間窗
+- 功能開關
 
 ---
 
-## Why this is portfolio-ready
+## 之後可以改進的地方
 
-This repo is designed to showcase:
+可能的下一步：
 
-- Python pipeline design
-- ETL-style processing
-- system integration thinking
-- synthetic enterprise data modeling
-- maintainable backend-oriented structure
-- security-aware triage workflows
-
-It reflects the kind of practical engineering work involved in integrating messy data sources, structuring business logic, and producing actionable outputs.
-
----
-
-## Future improvements
-
-Possible next steps:
-
-- Docker support
+- 支援 Docker
 - GitHub Actions CI
-- DuckDB-based analytical queries
-- HTML report export
-- Streamlit dashboard
-- richer detection rules
-- source adapters for mock APIs
-- stronger data quality validation
+- 用 DuckDB 做分析查詢
+- 匯出 HTML 報告
+- Streamlit 儀表板
+- 更豐富的偵測規則
+- 模擬 API 的來源轉接器
+- 更嚴格的資料品質驗證
 
 ---
 
-## Notes
+## 備註
 
-- All data in this repository is synthetic and created for demonstration purposes.
-- This project is intended to showcase engineering approach and pipeline design, not to represent a production-ready SOC platform.
+- 這個 repo 裡的資料全部是模擬的，只為示範用途而製作。
+- 這個專案是用來展示工程做法與處理流程設計，不代表可直接上線的 SOC 平台。
 
 ---
 
-## License
-This project is licensed under the [MIT License](./LICENSE).
+## 授權
+本專案採用 [MIT 授權](./LICENSE)。
