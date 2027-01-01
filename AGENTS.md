@@ -39,3 +39,12 @@ python -m pytest -q
 - 新增事件來源要一起改 `source_map.yaml`、`ingest.py` 與 `normalize.py`，並補測試。
 - 資料只能用虛構內容，不放真實的 IP、主機、帳號或公司名稱。
 - `README.md` 與 `README.en.md` 內容要一起改。
+
+## 流程圖：改了要提醒重產圖片
+
+`docs/architecture.png` 不會跟著 `README.md` 裡的 Mermaid 自動更新。
+
+- 只要改到 Mermaid 流程圖，或改了流程本身，回報時一定要提醒維護者「流程圖有改，需要重產 `docs/architecture.png`」，不要只改文字就結束。
+- 開始工作時先檢查有沒有漏掉的：執行 `git log -1 --format=%h -- docs/architecture.png` 找出圖片最後更新的 commit，再用 `git diff <那個 commit> HEAD -- README.md` 看 Mermaid 區塊有沒有變；有變就提醒。
+- 這張圖是另外畫的，不是由 Mermaid 轉出來，還多了 `Config` 區塊；重產前先問維護者要照原樣式重畫，還是改用 Mermaid 產生。
+- 完成後確認 `README.en.md` 的 Mermaid 也一致。
